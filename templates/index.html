@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>TACCOM HQ</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+
+<body>
+    <h1>TACCOM Field Log {{user}}</h1>
+    <p>Current status: <strong>Operational</strong></p>
+    <p>Current Target: Learn Flask Templates</p>
+    <p>Current Time: <strong>{{ current_time }}</strong></p>
+    <p>System Status: <strong>{{ status }}</strong></p>
+    <hr>
+    <h3>Active Directives:</h3>
+    <table border="1" , cellpadding="10">
+
+        <thead>
+            <tr>
+                <th>Mission</th>
+                <th>Status</th>
+                <th>Priority</th>
+            </tr>
+        </thead>
+
+        <tbody>{% for mission in targets %}
+            <tr>
+                <td>{{ mission.name }}</td>
+                <td class="status-{{ mission.status | lower | replace(' ', '-')  }}">{{ mission.status }}</td>
+                <td>{{ mission.priority }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <hr>
+    <p><em>Data injected from Python Core.</em></p>
+</body>
+
+</html>
